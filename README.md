@@ -128,11 +128,10 @@ DOTA 1.0 validation results using horizontal COCO metrics:
 | Cascade R-CNN | R50 | 35.0 | 61.7 | 34.0 |
 | Cascade R-CNN | R101 | **35.6** | **61.9** | **34.6** |
 
-<p align="justify">
 Matching configs are provided in [`configs/gs_fpn`](configs/gs_fpn). DIOR and
 NWPU VHR-10 dataset templates are provided in
 [`configs/_base_/datasets`](configs/_base_/datasets).
-</p>
+
 
 ## License
 
