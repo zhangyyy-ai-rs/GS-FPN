@@ -16,7 +16,7 @@ GS-FPN: Aligning Local Geometry and Relaying Global Semantics for Remote Sensing
 - **2026.08** — We released the GS-FPN code.
 
 ## Abstract
-<div style="text-align: justify;">
+<p align="justify">
 Feature Pyramid Networks (FPNs) are widely used in remote sensing object
 detection to fuse multi-scale features. However, conventional FPNs still suffer
 from ineffective cross-scale communication in complex remote sensing scenes.
@@ -35,7 +35,7 @@ and various advanced FPN variants on the DOTA-v1.0, DIOR, and NWPU VHR-10
 datasets. Specifically, GS-FPN improves the Average Precision (AP) by up to
 2.1%, 1.9%, and 2.0% on the three datasets, respectively, verifying its
 effectiveness in remote sensing multi-scale object detection.
-</div>
+</p>
 ## Architecture
 
 <p align="center">
