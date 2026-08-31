@@ -36,6 +36,7 @@ datasets. Specifically, GS-FPN improves the Average Precision (AP) by up to
 2.1%, 1.9%, and 2.0% on the three datasets, respectively, verifying its
 effectiveness in remote sensing multi-scale object detection.
 </p>
+
 ## Architecture
 
 <p align="center">
