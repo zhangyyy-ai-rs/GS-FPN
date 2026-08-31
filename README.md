@@ -39,7 +39,7 @@ effectiveness in remote sensing multi-scale object detection.
 ## Architecture
 
 <p align="center">
-  <img src="assets/gs_fpn_overview.png" alt="Overall architecture of GS-FPN" width="850">
+  <img src="assets/gs_fpn_overview.png" alt="Overall architecture of GS-FPN" width="60%">
 </p>
 
 ## Environment
