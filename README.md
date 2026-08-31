@@ -88,8 +88,10 @@ data/dota/
 
 ## Training
 
+<p align="justify">
 Run commands from the GS-FPN root and replace `MMDET_ROOT` with the path to
 MMDetection 2.28.2.
+</p>
 
 ```bash
 bash MMDET_ROOT/tools/dist_train.sh \
@@ -110,7 +112,9 @@ python MMDET_ROOT/tools/test.py \
 
 ## Results on DOTA 1.0
 
+<p align="justify">
 DOTA 1.0 validation results using horizontal COCO metrics:
+</p>
 
 | Detector | Backbone | AP | AP50 | AP75 |
 |---|---:|---:|---:|---:|
@@ -123,9 +127,11 @@ DOTA 1.0 validation results using horizontal COCO metrics:
 | Cascade R-CNN | R50 | 35.0 | 61.7 | 34.0 |
 | Cascade R-CNN | R101 | **35.6** | **61.9** | **34.6** |
 
+<p align="justify">
 Matching configs are provided in [`configs/gs_fpn`](configs/gs_fpn). DIOR and
 NWPU VHR-10 dataset templates are provided in
 [`configs/_base_/datasets`](configs/_base_/datasets).
+</p>
 
 ## License
 
