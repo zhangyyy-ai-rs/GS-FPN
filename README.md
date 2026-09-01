@@ -6,10 +6,11 @@ GS-FPN: Aligning Local Geometry and Relaying Global Semantics for Remote Sensing
 
 <p align="center">
   <strong><em>Jiajin Wu<sup>*</sup>, Yao Zhang<sup>*</sup>, Haobo Xu,
-  Hongruixuan Chen, Zaiyan Zhang, and Honggang Li</em></strong>
+ Zaiyan Zhang, Honggang Li<sup>†</sup>, Jie Zhang<sup>†</sup>, Nianyin Zeng and Hongruixuan Chen</em></strong>
 </p>
 
 <p align="center"><sup>*</sup> Equal contribution.</p>
+<p align="center"><sup>†</sup> Corresponding authors.</p>
 
 ## News
 
