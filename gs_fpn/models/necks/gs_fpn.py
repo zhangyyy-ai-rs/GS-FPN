@@ -2,7 +2,7 @@
 
 GS-FPN combines dynamic geometric alignment (DGA) for adjacent pyramid levels
 and contextual semantic retrieval (CSR) for long-range information transfer in
-a four-level feature pyramid.
+three- and four-level feature pyramids.
 """
 
 import math
@@ -69,8 +69,6 @@ class DGA(nn.Module):
     def _get_base_grid(batch_size, height, width, device, dtype):
         y_coords = torch.arange(height, device=device, dtype=dtype)
         x_coords = torch.arange(width, device=device, dtype=dtype)
-        # ``indexing`` was added after early PyTorch versions supported by
-        # MMDetection 2.x, so retain a compatibility fallback.
         try:
             grid_y, grid_x = torch.meshgrid(
                 y_coords, x_coords, indexing='ij')
@@ -82,7 +80,7 @@ class DGA(nn.Module):
         base_grid = torch.stack([grid_x, grid_y], dim=-1).unsqueeze(0)
         return base_grid.expand(batch_size, -1, -1, -1)
 
-    def forward(self, low_feat, high_feat, max_offset_px=3.0):
+    def forward(self, low_feat, high_feat, max_offset_px=2.0):
         """Fuse ``high_feat`` into ``low_feat`` at the latter's resolution."""
         if low_feat.ndim != 4 or high_feat.ndim != 4:
             raise ValueError('DGA inputs must be 4D NCHW tensors')
@@ -120,7 +118,6 @@ class DGA(nn.Module):
             offset.dtype)
         deform_grid = base_grid + offset
 
-        # Grid and input must share a dtype under AMP on CUDA.
         deform_grid = deform_grid.to(dtype=high_feat_up.dtype)
         warped_high = F.grid_sample(
             high_feat_up,
@@ -258,7 +255,8 @@ class GS_FPN(BaseModule):
             each adjacent fusion, ordered from the shallowest pair upward.
         proto_channels (int): CSR prototype channel count.
         relay_pool_size (int): Spatial pooling size used to build CSR tokens.
-        use_long_p5_p3 (bool): Enable P5-to-P3 CSR for four input levels.
+        use_long_p5_p3 (bool): Enable P5-to-P3 CSR for three or four input
+            levels.
         use_long_p4_p2 (bool): Enable P4-to-P2 CSR for four input levels.
         init_cfg (dict, optional): MMCV initialization configuration.
     """
@@ -271,7 +269,7 @@ class GS_FPN(BaseModule):
                      type='GN', num_groups=32, requires_grad=True),
                  act_cfg=dict(type='Swish'),
                  flow_groups=32,
-                 max_offset_list=(2.0, 3.0, 4.0),
+                 max_offset_list=(2.0, 2.0, 2.0),
                  proto_channels=64,
                  relay_pool_size=4,
                  use_long_p5_p3=True,
@@ -329,7 +327,7 @@ class GS_FPN(BaseModule):
 
         self.long_relay_53 = None
         self.long_relay_42 = None
-        if self.num_ins == 4 and use_long_p5_p3:
+        if self.num_ins in (3, 4) and use_long_p5_p3:
             self.long_relay_53 = CSR(
                 channels=out_channels,
                 proto_channels=proto_channels,
@@ -387,6 +385,8 @@ class GS_FPN(BaseModule):
                     laterals[fusion_index],
                     laterals[index],
                     self.max_offset_list[fusion_index])
+            if self.num_ins == 3 and self.long_relay_53 is not None:
+                laterals[0] = self.long_relay_53(laterals[0], laterals[2])
 
         outs = [
             self.fpn_convs[index](laterals[index])

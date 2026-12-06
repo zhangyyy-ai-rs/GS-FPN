@@ -32,8 +32,10 @@ def check_neck(channels, sizes, offsets, long_relays, device):
         max_offset_list=offsets,
         proto_channels=8,
         relay_pool_size=2,
-        use_long_p5_p3=long_relays,
-        use_long_p4_p2=long_relays).to(device)
+        use_long_p5_p3=long_relays[0],
+        use_long_p4_p2=long_relays[1]).to(device)
+    assert (neck.long_relay_53 is not None) == long_relays[0]
+    assert (neck.long_relay_42 is not None) == long_relays[1]
     features = make_features(channels, sizes, device)
     outputs = neck(features)
     assert len(outputs) == 5
@@ -60,12 +62,12 @@ def main():
         torch.cuda.manual_seed_all(0)
 
     three_shapes = check_neck(
-        [8, 16, 32], [32, 16, 8], (2.0, 3.0), False, device)
+        [8, 16, 32], [32, 16, 8], (2.0, 2.0), (True, False), device)
     four_shapes = check_neck(
         [8, 16, 32, 64],
         [32, 16, 8, 4],
-        (2.0, 3.0, 4.0),
-        True,
+        (2.0, 2.0, 2.0),
+        (True, True),
         device)
     print('GSFPN_WITNESS', device, three_shapes, four_shapes)
 

@@ -6,7 +6,7 @@ GS-FPN: Aligning Local Geometry and Relaying Global Semantics for Remote Sensing
 
 <p align="center">
   <strong><em>Jiajin Wu<sup>*</sup>, Yao Zhang<sup>*</sup>, Haobo Xu,
- Zaiyan Zhang, Honggang Li<sup>†</sup>, Jie Zhang<sup>†</sup>, Nianyin Zeng and Hongruixuan Chen</em></strong>
+ Zaiyan Zhang, Honggang Li<sup>†</sup>, Jie Zhang<sup>†</sup>, and Nianyin Zeng</em></strong>
 </p>
 
 <p align="center"><sup>*</sup> Equal contribution.</p>
@@ -43,6 +43,10 @@ effectiveness in remote sensing multi-scale object detection.
 <p align="center">
   <img src="assets/gs_fpn_overview.png" alt="Overall architecture of GS-FPN" width="60%">
 </p>
+
+The three-level FCOS, RetinaNet, and ATSS configurations use CSR from P5 to
+P3. The released configurations bound the DGA offset to 2.0 target-feature
+pixels in each spatial direction at every fusion level.
 
 ## Environment
 
@@ -129,8 +133,10 @@ DOTA 1.0 validation results using horizontal COCO metrics:
 | Cascade R-CNN | R50 | 35.0 | 61.7 | 34.0 |
 | Cascade R-CNN | R101 | **35.6** | **61.9** | **34.6** |
 
-Matching configs are provided in [`configs/gs_fpn`](configs/gs_fpn). DIOR and
-NWPU VHR-10 dataset templates are provided in
+Experiment configs are provided in [`configs/gs_fpn`](configs/gs_fpn). The
+three-level CSR and uniform offset settings have changed; reproduce the results
+with matching checkpoints before attributing the table above to these settings.
+DIOR and NWPU VHR-10 dataset templates are provided in
 [`configs/_base_/datasets`](configs/_base_/datasets).
 
 
